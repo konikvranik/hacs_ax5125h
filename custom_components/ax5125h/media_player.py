@@ -35,8 +35,8 @@ _LABEL_TO_INPUT = {v: k for k, v in INPUT_LABELS.items()}
 _POWER_STATES = {
     "on": MediaPlayerState.ON,
     "turning_on": MediaPlayerState.ON,
-    "standby": MediaPlayerState.STANDBY,
-    "turning_off": MediaPlayerState.STANDBY,
+    "standby": MediaPlayerState.OFF,
+    "turning_off": MediaPlayerState.OFF,
 }
 
 
@@ -73,7 +73,7 @@ class SoundbarMediaPlayer(AxEntity, MediaPlayerEntity, RestoreEntity):
             if self.sb_data.get("power") is None:
                 if last.state == MediaPlayerState.ON:
                     self.coordinator.client.data["power"] = "on"
-                elif last.state in (MediaPlayerState.STANDBY, MediaPlayerState.OFF):
+                elif last.state == MediaPlayerState.OFF:
                     self.coordinator.client.data["power"] = "standby"
             if self.sb_data.get("input") is None:
                 last_source = last.attributes.get("source")
